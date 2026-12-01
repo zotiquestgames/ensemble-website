@@ -79,6 +79,20 @@ def stamp(main):
     return svg(width + pad * 2, pad * 2 + th + 24 + wh, top + word, "Tuned for Ensemble")
 
 
+def built_on(main, accent):
+    """BUILT ON in Oswald Bold over the ENSEMBLE 2E logo, like Built on Loner 4E."""
+    pad = 20
+    width = 1000
+    d1, b1 = run(CAPS, "BUILT ON", tracking=20)
+    top, _, th = placed(d1, b1, target_w=width, x=pad, y=pad, fill=main)
+    d2, b2 = run(BRUSH, "ENSEMBLE")
+    y = pad + th + 40
+    word, ww, wh = placed(d2, b2, target_w=width, x=pad, y=y + 40, fill=main)
+    d3, b3 = run(BRUSH, "2E")
+    sup, sw, _ = placed(d3, b3, target_w=150, x=pad + ww - 10, y=y, fill=accent)
+    return svg(pad * 2 + ww + sw - 10, y + 40 + wh + pad, top + word + sup, "Built on Ensemble 2e")
+
+
 def favicon():
     d, b = run(BRUSH, "E")
     xmin, ymin, xmax, ymax = b
@@ -95,6 +109,8 @@ files = {
     "ensemble-logo-neg.svg": logo(PAPER, BLUE),
     "tuned-for-ensemble-stamp.svg": stamp(INK),
     "tuned-for-ensemble-stamp-neg.svg": stamp("#ffffff"),
+    "built-on-ensemble-stamp.svg": built_on(INK, BLUE),
+    "built-on-ensemble-stamp-neg.svg": built_on("#ffffff", BLUE),
     "favicon.svg": favicon(),
 }
 for name, text in files.items():

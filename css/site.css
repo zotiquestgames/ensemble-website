@@ -164,3 +164,4 @@
 .pool-controls label{font-family:var(--font-ui);font-weight:800;font-size:12px;letter-spacing:var(--tracking-caps);text-transform:uppercase;display:flex;gap:8px;align-items:center}
 .pool-controls input{width:56px;font:inherit;padding:6px 8px;border:var(--border-w) solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-card-alt);color:var(--text-primary)}
 .dice-glyph--dim{opacity:.35}
+.site-logo__mark--color{height:42px;filter:none}

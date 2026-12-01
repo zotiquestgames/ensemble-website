@@ -72,9 +72,11 @@ def logo(main, accent):
 
 
 def tuned_for(main, accent):
-    """TUNED FOR in Oswald Bold over the ENSEMBLE 2E logo, like Built on Loner 4E.
+    """TUNED FOR in Oswald Bold over the ENSEMBLE 2E logo.
 
-    TUNED FOR spans the whole logo, edition included.
+    Same family as Built on Loner 4E, but ENSEMBLE is long and low: at full
+    width the caps outweigh the brush. TUNED FOR is set at 80 percent of the
+    ENSEMBLE height, aligned left (variant B, approved 2026-12-01).
     """
     pad = 20
     d2, b2 = run(BRUSH, "ENSEMBLE")
@@ -83,8 +85,9 @@ def tuned_for(main, accent):
     _, extra = edition(0, 0, ww, wh, accent)
     full = ww + extra
     d1, b1 = run(CAPS, "TUNED FOR", tracking=20)
-    top, _, th = placed(d1, b1, target_w=full, x=pad, y=pad, fill=main)
-    y = pad + th + 40
+    s1 = wh * 0.80 / (b1[3] - b1[1])
+    top, _, th = placed(d1, b1, scale=s1, x=pad, y=pad, fill=main)
+    y = pad + th + 30
     word, _, _ = placed(d2, b2, target_w=ww, x=pad, y=y, fill=main)
     sup, _ = edition(pad, y, ww, wh, accent)
     return svg(pad * 2 + full, y + wh + pad, top + word + sup, "Tuned for Ensemble 2e")

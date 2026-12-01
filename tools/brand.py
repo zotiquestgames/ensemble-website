@@ -1,4 +1,4 @@
-"""Build Ensemble logo, favicon and the Tuned for Ensemble stamp as outlined SVG.
+"""Build the Ensemble logo, favicon and the Tuned for Ensemble 2e stamp as outlined SVG.
 
 Usage: python3 make.py <fonts_dir> <out_dir>
 Text is converted to paths, so the SVGs need no font at view time.
@@ -71,25 +71,10 @@ def logo(main, accent):
     return svg(pad * 2 + ww + extra, pad * 2 + wh, word + sup, "Ensemble 2e")
 
 
-def stamp(main):
-    """TUNED FOR in Oswald Bold over ENSEMBLE in Takota, same width."""
-    pad = 20
-    width = 1000
-    d2, b2 = run(BRUSH, "ENSEMBLE")
-    brush_h = (b2[3] - b2[1]) * width / (b2[2] - b2[0])
-    # Caps at about 45 percent of the brush height, centred, as in the GTL stamp.
-    d1, b1 = run(CAPS, "TUNED FOR", tracking=30)
-    s1 = brush_h * 0.45 / (b1[3] - b1[1])
-    tw = (b1[2] - b1[0]) * s1
-    top, _, th = placed(d1, b1, scale=s1, x=pad + (width - tw) / 2, y=pad, fill=main)
-    word, ww, wh = placed(d2, b2, target_w=width, x=pad, y=pad + th + 24, fill=main)
-    return svg(width + pad * 2, pad * 2 + th + 24 + wh, top + word, "Tuned for Ensemble")
+def tuned_for(main, accent):
+    """TUNED FOR in Oswald Bold over the ENSEMBLE 2E logo, like Built on Loner 4E.
 
-
-def built_on(main, accent):
-    """BUILT ON in Oswald Bold over the ENSEMBLE 2E logo, like Built on Loner 4E.
-
-    BUILT ON spans the whole logo, edition included.
+    TUNED FOR spans the whole logo, edition included.
     """
     pad = 20
     d2, b2 = run(BRUSH, "ENSEMBLE")
@@ -97,12 +82,12 @@ def built_on(main, accent):
     wh = (b2[3] - b2[1]) * ww / (b2[2] - b2[0])
     _, extra = edition(0, 0, ww, wh, accent)
     full = ww + extra
-    d1, b1 = run(CAPS, "BUILT ON", tracking=20)
+    d1, b1 = run(CAPS, "TUNED FOR", tracking=20)
     top, _, th = placed(d1, b1, target_w=full, x=pad, y=pad, fill=main)
     y = pad + th + 40
     word, _, _ = placed(d2, b2, target_w=ww, x=pad, y=y, fill=main)
     sup, _ = edition(pad, y, ww, wh, accent)
-    return svg(pad * 2 + full, y + wh + pad, top + word + sup, "Built on Ensemble 2e")
+    return svg(pad * 2 + full, y + wh + pad, top + word + sup, "Tuned for Ensemble 2e")
 
 
 def favicon():
@@ -119,10 +104,8 @@ def favicon():
 files = {
     "ensemble-logo.svg": logo(INK, RED),
     "ensemble-logo-neg.svg": logo(PAPER, RED),
-    "tuned-for-ensemble-stamp.svg": stamp(INK),
-    "tuned-for-ensemble-stamp-neg.svg": stamp("#ffffff"),
-    "built-on-ensemble-stamp.svg": built_on(INK, RED),
-    "built-on-ensemble-stamp-neg.svg": built_on("#ffffff", RED),
+    "tuned-for-ensemble-stamp.svg": tuned_for(INK, RED),
+    "tuned-for-ensemble-stamp-neg.svg": tuned_for("#ffffff", RED),
     "favicon.svg": favicon(),
 }
 for name, text in files.items():
